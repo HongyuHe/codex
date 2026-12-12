@@ -1,0 +1,66 @@
+origin = "https://lab.example.edu"
+lab = "routing-01"
+model = "gpt-6.1-sol"
+session_tokens = 50000
+weekly_tokens = 200000
+max_output_tokens = 4096
+topology = "topology.toml"
+capture_input = true
+capture_edits = true
+shell_events = true
+
+[twinet]
+host = "gateway.lab.example.edu"
+port = 2022
+known_hosts = "/etc/course/known_hosts"
+
+[accounts.maya]
+name = "Maya Singh"
+code_hash = "REPLACE_WITH_STUDENT_CODE_HASH"
+group = "group3"
+asn = 3
+key = "/etc/course/group3"
+weekly_tokens = 150000
+policy = "routing"
+
+[accounts.staff]
+name = "Course staff"
+code_hash = "REPLACE_WITH_STAFF_CODE_HASH"
+staff = true
+
+# The student's own terminals can reach all eight routers. Only the operations
+# below are available to Codex. The absence of a rule denies execution.
+[policies.routing]
+terminals = ["MSP", "NYC", "BOS", "PHY", "CHI", "ATL", "SFO", "HOU"]
+modes = ["Tutor", "Assistant", "Autopilot"]
+default_mode = "Tutor"
+max_actions = 4
+timeout_seconds = 15
+approval_seconds = 60
+
+[[policies.routing.rules]]
+modes = ["Assistant", "Autopilot"]
+devices = ["MSP", "NYC", "CHI"]
+operations = ["hostname", "addresses", "routes", "frr_routes", "ospf_neighbors"]
+automatic = true
+
+[[policies.routing.rules]]
+modes = ["Assistant", "Autopilot"]
+devices = ["MSP"]
+operations = ["address:port_NYC", "ospf_interface:port_NYC"]
+automatic = true
+
+# The only permitted change always requires a fresh approval in both modes.
+[[policies.routing.rules]]
+modes = ["Assistant", "Autopilot"]
+devices = ["MSP"]
+operations = ["ospf_cost:port_NYC:20"]
+
+[[policies.routing.rules]]
+modes = ["Assistant"]
+devices = ["ATL"]
+operations = ["hostname", "ospf_neighbors"]
+
+[policies.tutorial]
+terminals = ["MSP", "NYC"]
+modes = ["Tutor"]

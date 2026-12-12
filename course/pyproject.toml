@@ -1,0 +1,14 @@
+[project]
+name = "codex-course"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.12,<4",
+    "asyncssh>=2.21,<3",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.14"]
+
+[tool.ruff]
+line-length = 100

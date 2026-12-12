@@ -1,0 +1,18 @@
+# Router names and links from Twinet examples/cos461/templates/student_as.yaml.
+# Coordinates are positions on an 800 by 300 canvas.
+devices = [
+  ["MSP", "router", 240, 60],
+  ["NYC", "router", 503, 60],
+  ["BOS", "router", 702, 111],
+  ["PHY", "router", 505, 158],
+  ["CHI", "router", 319, 158],
+  ["ATL", "router", 608, 243],
+  ["SFO", "router", 95, 154],
+  ["HOU", "router", 249, 243],
+]
+links = [
+  ["MSP", "NYC"], ["MSP", "CHI"], ["MSP", "SFO"],
+  ["NYC", "PHY"], ["NYC", "BOS"], ["CHI", "HOU"],
+  ["CHI", "PHY"], ["PHY", "ATL"], ["PHY", "BOS"],
+  ["BOS", "ATL"], ["ATL", "HOU"], ["SFO", "HOU"],
+]
